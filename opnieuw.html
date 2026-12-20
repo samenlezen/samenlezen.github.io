@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Opnieuw beginnen – Samen lezen</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8efe8; color: #3a2a2a;
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 360px; background: #fffaf7; border: 1px solid #f0dfd6; border-radius: 22px; padding: 28px 24px; text-align: center; }
+  h1 { font: 600 26px/1.2 Georgia, "Times New Roman", serif; color: #5a2c29; margin: 0 0 10px; }
+  p { margin: 0 0 18px; color: #755b58; }
+  button, a.btn { display: block; width: 100%; box-sizing: border-box; border: 0; border-radius: 14px; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 600;
+    background: #b4574f; color: #fff; text-decoration: none; cursor: pointer; }
+  a.link { display: inline-block; margin-top: 14px; color: #755b58; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="vraag">
+    <h1>Opnieuw beginnen</h1>
+    <p>Dit wist alles van Samen lezen op deze telefoon: je bijnaam, je groepen, je cetele, je punten en je tuin. Daarna begin je als nieuw.</p>
+    <button id="wis" type="button">Wis alles op deze telefoon</button>
+    <a class="link" href="./">Nee, terug naar de app</a>
+  </section>
+  <section id="klaar" hidden>
+    <h1>Alles is gewist</h1>
+    <p>Open de app opnieuw met de uitnodigingslink van je groep.</p>
+    <a class="btn" href="./">Open de app</a>
+  </section>
+</main>
+<script>
+document.getElementById('wis').addEventListener('click', function () {
+  var keys = [], i, k;
+  try {
+    for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf('samen-lezen') === 0) keys.push(k); }
+    keys.forEach(function (key) { localStorage.removeItem(key); });
+  } catch (e) { /* niets */ }
+  try { sessionStorage.clear(); } catch (e) { /* niets */ }
+  try { if (window.indexedDB) indexedDB.deleteDatabase('samen-lezen-teksten'); } catch (e) { /* niets */ }
+  try { if (window.caches) caches.keys().then(function (l) { l.forEach(function (c) { if (c.indexOf('samen-lezen') === 0) caches.delete(c); }); }); } catch (e) { /* niets */ }
+  document.getElementById('vraag').hidden = true;
+  document.getElementById('klaar').hidden = false;
+});
+</script>
+</body>
+</html>
